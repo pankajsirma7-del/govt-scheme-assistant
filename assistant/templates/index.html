@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheme Guide</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <script src="{% static 'script.js' %}" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="brand-mark" aria-hidden="true">SG</div>
+      <p class="eyebrow">INDIA · PUBLIC BENEFITS</p>
+      <h1>Find the support<br>you may be eligible for.</h1>
+      <p class="subtitle">Ask a question about a government scheme. Get a clear starting point, with sources to explore.</p>
+    </header>
+
+    <section class="chat-card" aria-label="Scheme assistant">
+      <div class="chat-heading">
+        <div class="status-dot" aria-hidden="true"></div>
+        <div><h2>Scheme assistant</h2><p>Here to help you understand the basics</p></div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+        <article class="message assistant-message">
+          <div class="avatar" aria-hidden="true">S</div>
+          <div class="bubble"><p>Namaste! What would you like to know about a government scheme?</p></div>
+        </article>
+      </div>
+
+      <div class="examples">
+        <p class="examples-label">TRY ASKING</p>
+        <div class="example-list">
+          <button type="button" class="example-question">Who can apply for PM-KISAN?</button>
+          <button type="button" class="example-question">What does Ayushman Bharat cover?</button>
+          <button type="button" class="example-question">How can I enrol in PMJJBY?</button>
+        </div>
+      </div>
+
+      <form id="question-form" class="composer">
+        {% csrf_token %}
+        <label class="sr-only" for="question">Your question</label>
+        <textarea id="question" name="question" rows="1" placeholder="Ask about a scheme…" required></textarea>
+        <button id="ask-button" type="submit"><span>Ask</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="official-note">Check the official website before relying on an answer.</p>
+    </section>
+    <footer>Information to help you take the next step.</footer>
+  </main>
+</body>
+</html>
