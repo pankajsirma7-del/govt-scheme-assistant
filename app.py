@@ -24,11 +24,17 @@ from langchain_groq import ChatGroq
 load_dotenv()
 llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
-question = input("Ask a question: ")
-results = store.similarity_search(question, k=2)
-context = "\n\n".join(d.page_content for d in results)
+while True:
+    question = input("\nAsk a question (or type exit): ").strip()
+    if question.lower() == "exit":
+        break
+    if not question:
+        continue
 
-prompt = f"""Answer the question using only the context below.
+    results = store.similarity_search(question, k=2)
+    context = "\n\n".join(d.page_content for d in results)
+
+    prompt = f"""Answer the question using only the context below.
 If the answer is not in the context, say "I don't know".
 
 Context:
@@ -36,6 +42,6 @@ Context:
 
 Question: {question}"""
 
-response = llm.invoke(prompt)
-print("\nAnswer:", response.content)
-print("Sources:", ", ".join(sorted({d.metadata["source"] for d in results})))
+    response = llm.invoke(prompt)
+    print("\nAnswer:", response.content)
+    print("Sources:", ", ".join(sorted({d.metadata["source"] for d in results})))
