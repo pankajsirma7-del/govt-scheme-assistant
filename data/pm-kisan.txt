@@ -1,13 +1,18 @@
-Scheme name:
-Official link:
-Date copied:
+Scheme name: PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
+Official link: https://pmkisan.gov.in
+Date copied: 1 January 2027
 
 What it offers:
+Rs 6,000 per year to eligible farmer families, paid in three instalments of Rs 2,000 directly to the bank account.
 
 Who is eligible:
+Farmer families (husband, wife and minor children) that own cultivable land recorded in their name.
 
 Who is not eligible:
+Institutional landholders. Families with a member who is an income tax payer, a current or former constitutional post holder, minister, MP, MLA or mayor, a serving or retired government employee (Group D and multi-tasking staff are generally exempt), a pensioner getting Rs 10,000 or more per month, or a practising professional such as a doctor, engineer, lawyer or chartered accountant.
 
 Documents needed:
+Aadhaar card, land ownership records, Aadhaar-linked bank account, mobile number. Some states also require a Farmer ID.
 
 How to apply:
+Register through New Farmer Registration on pmkisan.gov.in or at a Common Service Centre (CSC). e-KYC is mandatory.

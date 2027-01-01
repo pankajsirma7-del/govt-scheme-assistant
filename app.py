@@ -17,7 +17,25 @@ print("Total chunks:", len(docs))
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 store = InMemoryVectorStore.from_documents(docs, embeddings)
 
+# Step 5: answer using Groq
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+
+load_dotenv()
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+
 question = input("Ask a question: ")
-for d in store.similarity_search(question, k=2):
-    print("\n---", d.metadata["source"], "---")
-    print(d.page_content)
+results = store.similarity_search(question, k=2)
+context = "\n\n".join(d.page_content for d in results)
+
+prompt = f"""Answer the question using only the context below.
+If the answer is not in the context, say "I don't know".
+
+Context:
+{context}
+
+Question: {question}"""
+
+response = llm.invoke(prompt)
+print("\nAnswer:", response.content)
+print("Sources:", ", ".join(sorted({d.metadata["source"] for d in results})))
