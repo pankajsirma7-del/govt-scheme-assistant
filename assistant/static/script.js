@@ -2,6 +2,8 @@ const form = document.querySelector("#question-form");
 const questionInput = document.querySelector("#question");
 const askButton = document.querySelector("#ask-button");
 const messages = document.querySelector("#messages");
+const emptyChat = document.querySelector("#empty-chat");
+const monument = document.querySelector(".monument");
 
 function addMessage(text, kind, sources = []) {
   const row = document.createElement("article");
@@ -46,10 +48,12 @@ async function askQuestion(question) {
   const cleanQuestion = question.trim();
   if (!cleanQuestion || askButton.disabled) return;
 
+  emptyChat.classList.add("is-hidden");
+  monument.classList.add("is-hidden");
   addMessage(cleanQuestion, "user");
   questionInput.value = "";
   askButton.disabled = true;
-  askButton.querySelector("span").textContent = "Wait…";
+  askButton.querySelector("span").textContent = "Wait...";
   const thinking = addMessage("Thinking...", "assistant");
   thinking.querySelector(".bubble").classList.add("thinking");
 

@@ -11,6 +11,8 @@
 <body>
   <main class="page">
     <header class="intro">
+      <img class="hero-image" src="{% static 'hero.jpg.jpg' %}" alt="">
+      <p class="hero-credit">Photo: Satyabrata Maiti / Pexels</p>
       <div class="brand-mark" aria-hidden="true">SG</div>
       <p class="eyebrow">INDIA · PUBLIC BENEFITS</p>
       <h1>Find the support<br>you may be eligible for.</h1>
@@ -24,10 +26,10 @@
       </div>
 
       <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
-        <article class="message assistant-message">
-          <div class="avatar" aria-hidden="true">S</div>
-          <div class="bubble"><p>Namaste! What would you like to know about a government scheme?</p></div>
-        </article>
+        <div class="empty-chat" id="empty-chat">
+          <img src="{% static 'guide.png.png' %}" alt="">
+          <p>Ask your first question</p>
+        </div>
       </div>
 
       <div class="examples">
@@ -47,7 +49,11 @@
       </form>
       <p class="official-note">Check the official website before relying on an answer.</p>
     </section>
-    <footer>Information to help you take the next step.</footer>
+    <figure class="monument">
+      <img src="{% static 'monument.jpg.jpg' %}" alt="A domed historic monument with gardens">
+      <figcaption>Photo: aryasuraj / Pexels</figcaption>
+    </figure>
+    <footer>A student project, not an official government website. Check official sites before relying on an answer.</footer>
   </main>
 </body>
 </html>
